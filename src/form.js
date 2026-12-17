@@ -1,5 +1,5 @@
 const f = document.getElementById("f");
-const btn = document.getElementById("btn");
+const submit = document.getElementById("submit");
 const msg = document.getElementById("msg");
 
 function getTodayStr() {
@@ -27,8 +27,8 @@ function toSlashDate(value) {
 
 f.addEventListener("submit", (e) => {
   e.preventDefault();
-  btn.disabled = true;
-  btn.textContent = "處理中";
+  submit.disabled = true;
+  submit.textContent = "處理中";
   msg.className = "";
 
   google.script.run
@@ -44,11 +44,11 @@ f.addEventListener("submit", (e) => {
       );
       f.reset();
       f.date.defaultValue = getTodayStr();
-      btn.disabled = false;
+      submit.disabled = false;
     })
     .withFailureHandler((err) => {
       showMsg(err.message, "err");
-      btn.disabled = false;
+      submit.disabled = false;
     })
     .addSpending({
       date: toSlashDate(f.date.value),

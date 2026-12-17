@@ -1,6 +1,8 @@
 const f = document.getElementById("f");
 const submit = document.getElementById("submit");
-const msg = document.getElementById("msg");
+const msgContainer = document.getElementById("msg");
+const msg = document.getElementById("msgText");
+const close = document.getElementById("close");
 
 function getTodayStr() {
   const d = new Date();
@@ -13,11 +15,16 @@ let msgTimer;
 function showMsg(text, type) {
   clearTimeout(msgTimer);
   msg.textContent = text;
-  msg.className = type;
+  msgContainer.className = type;
   msgTimer = setTimeout(() => {
     msg.textContent = "";
-    msg.className = "";
+    msgContainer.className = "hide";
   }, 3000);
+}
+function hideMsg() {
+  msg.textContent = "";
+  msgContainer.className = "hide";
+  clearTimeout(msgTimer);
 }
 
 function toSlashDate(value) {
@@ -29,7 +36,7 @@ f.addEventListener("submit", (e) => {
   e.preventDefault();
   submit.disabled = true;
   submit.textContent = "處理中";
-  msg.className = "";
+  hideMsg();
 
   google.script.run
     .withSuccessHandler((r) => {
@@ -44,10 +51,12 @@ f.addEventListener("submit", (e) => {
       );
       f.reset();
       f.date.defaultValue = getTodayStr();
+      submit.textContent = "送出";
       submit.disabled = false;
     })
     .withFailureHandler((err) => {
       showMsg(err.message, "err");
+      submit.textContent = "送出";
       submit.disabled = false;
     })
     .addSpending({
@@ -59,3 +68,5 @@ f.addEventListener("submit", (e) => {
       unexpected: f.unexpected.checked,
     });
 });
+
+close.addEventListener("click", hideMsg);

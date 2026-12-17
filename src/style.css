@@ -139,17 +139,18 @@ button {
 }
 
 #msg {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
   margin-top: 16px;
   border: 1px solid;
   border-left-width: 3px;
-  padding-inline: 16px;
+  padding-left: 16px;
   min-height: 48px;
   font-weight: 600;
   font-size: 14px;
 
-  &:not(.ok, .err) {
+  &.hide {
     display: none;
   }
 
@@ -161,5 +162,20 @@ button {
   &.err {
     border-color: var(--cds-support-error);
     background-color: var(--cds-notification-background-error);
+  }
+
+  button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    width: 48px;
+    height: 48px;
+
+    svg {
+      fill: var(--cds-icon-primary);
+      width: 16px;
+      height: 16px;
+    }
   }
 }

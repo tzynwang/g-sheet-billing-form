@@ -2,25 +2,25 @@
 
 :root {
   color-scheme: light dark;
-  /* Carbon v11 tokens: light-dark(White theme, Gray 100 theme) */
-  --cds-background: light-dark(#ffffff, #161616);
+  /* Carbon v11 tokens: light-dark(Gray 10 theme, Gray 90 theme) */
+  --cds-background: light-dark(#f4f4f4, #262626);
   --cds-text-primary: light-dark(#161616, #f4f4f4);
   --cds-text-secondary: light-dark(#525252, #c6c6c6);
   --cds-text-on-color: #ffffff;
   --cds-text-on-color-disabled: light-dark(#8d8d8d, rgba(255, 255, 255, 0.25));
   --cds-icon-primary: light-dark(#161616, #f4f4f4);
-  --cds-field-01: light-dark(#f4f4f4, #262626);
-  --cds-border-strong-01: light-dark(#8d8d8d, #6f6f6f);
+  --cds-field-01: light-dark(#ffffff, #393939);
+  --cds-border-strong-01: #8d8d8d;
   --cds-focus: light-dark(#0f62fe, #ffffff);
   --cds-focus-inset: light-dark(#ffffff, #161616);
   --cds-button-primary: #0f62fe;
   --cds-button-primary-hover: #0050e6;
   --cds-button-primary-active: #002d9c;
   --cds-button-disabled: light-dark(#c6c6c6, rgba(141, 141, 141, 0.3));
-  --cds-notification-background-success: light-dark(#defbe6, #262626);
-  --cds-notification-background-error: light-dark(#fff1f1, #262626);
+  --cds-notification-background-success: light-dark(#defbe6, #393939);
+  --cds-notification-background-error: light-dark(#fff1f1, #393939);
   --cds-support-success: light-dark(#24a148, #42be65);
-  --cds-support-error: light-dark(#da1e28, #fa4d56);
+  --cds-support-error: light-dark(#da1e28, #ff8389);
 }
 
 body {

@@ -8,11 +8,11 @@
   <body>
     <form id="f">
       <h1>帳本任意門 🪎</h1>
-      <div class="slot">
+      <div class="form-item">
         <label for="date">日期</label>
         <input id="date" name="date" type="date" required />
       </div>
-      <div class="slot">
+      <div class="form-item">
         <label for="category">類型</label>
         <select id="category" name="category" required>
           <option value="" disabled selected>請選擇</option>
@@ -25,7 +25,7 @@
           <option value="娛樂">娛樂</option>
         </select>
       </div>
-      <div class="slot">
+      <div class="form-item">
         <label for="description">花費內容</label>
         <textarea
           id="description"
@@ -34,7 +34,7 @@
           required
         ></textarea>
       </div>
-      <div class="slot">
+      <div class="form-item">
         <label for="amount">金額</label>
         <input
           id="amount"
@@ -44,11 +44,11 @@
           required
         />
       </div>
-      <div class="slot">
+      <div class="form-item">
         <input id="oneTime" name="oneTime" type="checkbox" />
         <label for="oneTime" class="check">單次開銷</label>
       </div>
-      <div class="slot">
+      <div class="form-item">
         <input id="unexpected" name="unexpected" type="checkbox" />
         <label for="unexpected" class="check">可以省的錢</label>
       </div>

@@ -61,7 +61,7 @@ h1 {
   line-height: 28px;
 }
 
-.slot {
+.form-item {
   display: grid;
   gap: 8px;
   margin-bottom: 32px;

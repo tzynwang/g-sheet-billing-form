@@ -2,15 +2,10 @@ name: Deploy Apps Script
 
 on:
   push:
+    branches:
+      - "master"
     tags:
       - "v-*"
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Dry run: push to the test deployment only"
-        type: boolean
-        default: true
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -35,7 +30,7 @@ jobs:
           CLASP_JSON: ${{ secrets.CLASP_JSON }}
       - run: npx clasp push --force
         working-directory: dist
-      - if: ${{ !inputs.dry_run }}
+      - if: startsWith(github.ref, 'refs/tags/v-')
         run: npx clasp deploy -i "$DEPLOYMENT_ID" -d "$DESCRIPTION"
         working-directory: dist
         env:

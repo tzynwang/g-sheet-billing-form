@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>帳本任意門</title>
+  </head>
+  <body>
+    <form id="f">
+      <h1>帳本任意門 🪎</h1>
+      <div class="slot">
+        <label for="date">日期</label>
+        <input id="date" name="date" type="date" required />
+      </div>
+      <div class="slot">
+        <label for="category">類型</label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>請選擇</option>
+          <option value="飯">飯</option>
+          <option value="日用">日用</option>
+          <option value="交通">交通</option>
+          <option value="生產力工具">生產力工具</option>
+          <option value="書">書</option>
+          <option value="社交">社交</option>
+          <option value="娛樂">娛樂</option>
+        </select>
+      </div>
+      <div class="slot">
+        <label for="description">花費內容</label>
+        <textarea
+          id="description"
+          name="description"
+          autocomplete="off"
+          required
+        ></textarea>
+      </div>
+      <div class="slot">
+        <label for="amount">金額</label>
+        <input
+          id="amount"
+          name="amount"
+          type="number"
+          inputmode="decimal"
+          required
+        />
+      </div>
+      <div class="slot">
+        <input id="oneTime" name="oneTime" type="checkbox" />
+        <label for="oneTime" class="check">單次開銷</label>
+      </div>
+      <div class="slot">
+        <input id="unexpected" name="unexpected" type="checkbox" />
+        <label for="unexpected" class="check">可以省的錢</label>
+      </div>
+      <button id="btn">送出</button>
+      <div id="msg"></div>
+    </form>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

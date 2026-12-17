@@ -21,6 +21,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          include-hidden-files: true
       - name: Write clasp credentials
         run: echo "$CLASPRC_JSON" > ~/.clasprc.json
         env:

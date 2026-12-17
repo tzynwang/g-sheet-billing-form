@@ -1,8 +1,6 @@
 # 帳本任意門
 
-## 指令
-
-### 本地開發
+## 本地開發指令
 
 ```
 nvm use
@@ -10,10 +8,6 @@ npm ci
 npm run dev
 ```
 
-### 部署
+## 部署
 
-```
-cp .env.example .env
-npm run build
-npm run deploy -- -m "該次部署說明"
-```
+透過格式為 `v-` 開頭的 git tag 來觸發 github action

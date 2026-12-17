@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && cp -R g_sheet/. dist/",
-    "preview": "vite preview",
-    "deploy": "node --env-file-if-exists=.env deploy.mjs"
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@google/clasp": "^3.4.1",

@@ -1,6 +1,16 @@
 # 帳本任意門
 
-## 部署指令
+## 指令
+
+### 本地開發
+
+```
+nvm use
+npm ci
+npm run dev
+```
+
+### 部署
 
 ```
 cp .env.example .env

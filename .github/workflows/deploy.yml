@@ -4,7 +4,12 @@ on:
   push:
     tags:
       - "v-*"
-
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Also update the deployment (otherwise push only)"
+        type: boolean
+        default: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -24,4 +29,4 @@ jobs:
         run: npm run deploy -- -m "$GITHUB_REF_NAME"
         env:
           CLASP_SCRIPT_ID: ${{ secrets.CLASP_SCRIPT_ID }}
-          CLASP_DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
+          CLASP_DEPLOYMENT_ID: ${{ (github.event_name == 'push' || inputs.deploy) && secrets.CLASP_DEPLOYMENT_ID || '' }}

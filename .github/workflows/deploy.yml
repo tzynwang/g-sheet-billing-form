@@ -6,10 +6,11 @@ on:
       - "v-*"
   workflow_dispatch:
     inputs:
-      deploy:
-        description: "Also update the deployment (otherwise push only)"
+      dry_run:
+        description: "Dry run: push to the test deployment only"
         type: boolean
-        default: false
+        default: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -26,12 +27,14 @@ jobs:
           name: dist
           path: dist
           include-hidden-files: true
-      - name: Write clasp credentials
-        run: echo "$CLASPRC_JSON" > ~/.clasprc.json
+      - run: echo "$CLASPRC_JSON" > ~/.clasprc.json
         env:
           CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
-      - name: Push and deploy
-        run: npm run deploy -- -m "$GITHUB_REF_NAME"
+      - run: npx clasp push --force
+        working-directory: dist
+      - if: ${{ !inputs.dry_run }}
+        run: npx clasp deploy -i "$DEPLOYMENT_ID" -d "$DESCRIPTION"
+        working-directory: dist
         env:
-          CLASP_SCRIPT_ID: ${{ secrets.CLASP_SCRIPT_ID }}
-          CLASP_DEPLOYMENT_ID: ${{ (github.event_name == 'push' || inputs.deploy) && secrets.CLASP_DEPLOYMENT_ID || '' }}
+          DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
+          DESCRIPTION: ${{ github.ref_name }}

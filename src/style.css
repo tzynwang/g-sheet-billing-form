@@ -42,7 +42,8 @@ body {
   }
 }
 
-form {
+form,
+#msg {
   grid-column: 1 / span 4;
 
   @media (min-width: 672px) {

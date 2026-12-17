@@ -107,8 +107,11 @@ input[type="checkbox"] {
 }
 
 button {
-  transition: background-color 0.2s;
   cursor: pointer;
+}
+
+#submit {
+  transition: background-color 0.2s;
   margin-top: 48px;
   background-color: var(--cds-button-primary);
   padding-right: 64px;

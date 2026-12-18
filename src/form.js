@@ -1,8 +1,8 @@
 const f = document.getElementById("f");
 const submitBtn = document.getElementById("submit");
-const msgContainer = document.getElementById("msg");
-const msg = document.getElementById("msgText");
-const closeBtn = document.getElementById("close");
+const notification = document.getElementById("notification");
+const notificationText = document.getElementById("notification-text");
+const notificationCloseBtn = document.getElementById("notification-close");
 
 function getTodayStr() {
   const d = new Date();
@@ -16,19 +16,19 @@ function resetForm() {
 }
 resetForm();
 
-let msgTimer;
-function showMsg(text, type) {
-  clearTimeout(msgTimer);
-  msg.textContent = text;
-  msgContainer.className = type;
+let notificationTimer;
+function showNotification(text, type) {
+  clearTimeout(notificationTimer);
+  notificationText.textContent = text;
+  notification.className = type;
   if (type === "ok") {
-    msgTimer = setTimeout(hideMsg, 3000);
+    notificationTimer = setTimeout(hideNotification, 3000);
   }
 }
-function hideMsg() {
-  msg.textContent = "";
-  msgContainer.className = "hide";
-  clearTimeout(msgTimer);
+function hideNotification() {
+  notificationText.textContent = "";
+  notification.className = "hide";
+  clearTimeout(notificationTimer);
 }
 
 function resetSubmitBtn() {
@@ -37,7 +37,7 @@ function resetSubmitBtn() {
 }
 
 function showError(text) {
-  showMsg(text, "err");
+  showNotification(text, "err");
   resetSubmitBtn();
 }
 
@@ -57,7 +57,7 @@ f.addEventListener("submit", (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
   submitBtn.textContent = "處理中";
-  hideMsg();
+  hideNotification();
 
   if (typeof google === "undefined") {
     showError("無法連線 Google Apps Script");
@@ -66,7 +66,7 @@ f.addEventListener("submit", (e) => {
 
   google.script.run
     .withSuccessHandler((r) => {
-      showMsg(`已記錄：${formatRecord(r)}`, "ok");
+      showNotification(`已記錄：${formatRecord(r)}`, "ok");
       resetForm();
       resetSubmitBtn();
     })
@@ -81,4 +81,4 @@ f.addEventListener("submit", (e) => {
     });
 });
 
-closeBtn.addEventListener("click", hideMsg);
+notificationCloseBtn.addEventListener("click", hideNotification);

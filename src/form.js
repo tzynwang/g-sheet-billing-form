@@ -1,15 +1,20 @@
 const f = document.getElementById("f");
-const submit = document.getElementById("submit");
+const submitBtn = document.getElementById("submit");
 const msgContainer = document.getElementById("msg");
 const msg = document.getElementById("msgText");
-const close = document.getElementById("close");
+const closeBtn = document.getElementById("close");
 
 function getTodayStr() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
-f.date.defaultValue = getTodayStr();
+
+function resetForm() {
+  f.reset();
+  f.date.defaultValue = getTodayStr();
+}
+resetForm();
 
 let msgTimer;
 function showMsg(text, type) {
@@ -26,9 +31,14 @@ function hideMsg() {
   clearTimeout(msgTimer);
 }
 
-function resetSubmit() {
-  submit.textContent = "送出";
-  submit.disabled = false;
+function resetSubmitBtn() {
+  submitBtn.textContent = "送出";
+  submitBtn.disabled = false;
+}
+
+function showError(text) {
+  showMsg(text, "err");
+  resetSubmitBtn();
 }
 
 function toSlashDate(value) {
@@ -36,49 +46,39 @@ function toSlashDate(value) {
   return `${y}/${m}/${d}`;
 }
 
+function formatRecord(r) {
+  const tags = [r.oneTime && "單次開銷", r.unexpected && "可以省的錢"].filter(
+    Boolean,
+  );
+  return [r.date, r.category, r.description, r.amount, ...tags].join(" | ");
+}
+
 f.addEventListener("submit", (e) => {
   e.preventDefault();
-  submit.disabled = true;
-  submit.textContent = "處理中";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "處理中";
   hideMsg();
 
-  try {
-    google.script.run
-      .withSuccessHandler((r) => {
-        const tags = [
-          r.oneTime && "單次開銷",
-          r.unexpected && "可以省的錢",
-        ].filter(Boolean);
-        showMsg(
-          `已記錄：${r.date} | ${r.category} | ${r.description} | ${r.amount}` +
-            (tags.length ? ` | ${tags.join(" | ")}` : ""),
-          "ok",
-        );
-        f.reset();
-        f.date.defaultValue = getTodayStr();
-        resetSubmit();
-      })
-      .withFailureHandler((err) => {
-        showMsg(err.message, "err");
-        resetSubmit();
-      })
-      .addSpending({
-        date: toSlashDate(f.date.value),
-        category: f.category.value,
-        description: f.description.value,
-        amount: f.amount.value,
-        oneTime: f.oneTime.checked,
-        unexpected: f.unexpected.checked,
-      });
-  } catch (err) {
-    showMsg(
-      typeof google === "undefined"
-        ? "無法連線 Google Apps Script"
-        : err.message,
-      "err",
-    );
-    resetSubmit();
+  if (typeof google === "undefined") {
+    showError("無法連線 Google Apps Script");
+    return;
   }
+
+  google.script.run
+    .withSuccessHandler((r) => {
+      showMsg(`已記錄：${formatRecord(r)}`, "ok");
+      resetForm();
+      resetSubmitBtn();
+    })
+    .withFailureHandler((err) => showError(err.message))
+    .addSpending({
+      date: toSlashDate(f.date.value),
+      category: f.category.value,
+      description: f.description.value,
+      amount: f.amount.value,
+      oneTime: f.oneTime.checked,
+      unexpected: f.unexpected.checked,
+    });
 });
 
-close.addEventListener("click", hideMsg);
+closeBtn.addEventListener("click", hideMsg);

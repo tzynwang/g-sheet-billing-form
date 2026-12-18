@@ -21,13 +21,14 @@ function showNotification(text, type) {
   clearTimeout(notificationTimer);
   notificationText.textContent = text;
   notification.className = type;
-  if (type === "ok") {
+  notification.hidden = false;
+  if (type === "success") {
     notificationTimer = setTimeout(hideNotification, 3000);
   }
 }
 function hideNotification() {
   notificationText.textContent = "";
-  notification.className = "hide";
+  notification.hidden = true;
   clearTimeout(notificationTimer);
 }
 
@@ -37,7 +38,7 @@ function resetSubmitBtn() {
 }
 
 function showError(text) {
-  showNotification(text, "err");
+  showNotification(text, "error");
   resetSubmitBtn();
 }
 
@@ -66,7 +67,7 @@ f.addEventListener("submit", (e) => {
 
   google.script.run
     .withSuccessHandler((r) => {
-      showNotification(`已記錄：${formatRecord(r)}`, "ok");
+      showNotification(`已記錄：${formatRecord(r)}`, "success");
       resetForm();
       resetSubmitBtn();
     })

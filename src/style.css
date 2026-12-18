@@ -150,16 +150,12 @@ button {
   font-weight: 600;
   font-size: 14px;
 
-  &.hide {
-    display: none;
-  }
-
-  &.ok {
+  &.success {
     border-color: var(--cds-support-success);
     background-color: var(--cds-notification-background-success);
   }
 
-  &.err {
+  &.error {
     border-color: var(--cds-support-error);
     background-color: var(--cds-notification-background-error);
   }

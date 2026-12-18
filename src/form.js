@@ -16,10 +16,9 @@ function showMsg(text, type) {
   clearTimeout(msgTimer);
   msg.textContent = text;
   msgContainer.className = type;
-  msgTimer = setTimeout(() => {
-    msg.textContent = "";
-    msgContainer.className = "hide";
-  }, 3000);
+  if (type === "ok") {
+    msgTimer = setTimeout(hideMsg, 3000);
+  }
 }
 function hideMsg() {
   msg.textContent = "";
